@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>High Pass — an eight-wheel rover on a snowy ridge</title>
+    <meta
+      name="description"
+      content="Drive an eight-wheel expedition rover across a snowy mountain ridge in the browser. Every wheel has its own long-travel suspension, and you can get right down beside it."
+    />
+    <meta name="theme-color" content="#0d1218" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d1218'/%3E%3Ccircle cx='18' cy='44' r='9' fill='%23a8271f'/%3E%3Ccircle cx='46' cy='44' r='9' fill='%23a8271f'/%3E%3Cpath d='M10 34 L24 18 H40 L54 34' stroke='%23f2f5f8' stroke-width='5' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <div id="grain"></div>
+    <div id="vignette"></div>
+
+    <div id="loader">
+      <div class="loader-inner">
+        <div class="loader-title">HIGH PASS</div>
+        <div class="loader-bar"><i></i></div>
+        <div class="loader-sub">building the ridge</div>
+      </div>
+    </div>
+
+    <div id="hud" class="hidden">
+      <div class="hud-top">
+        <div class="brand">
+          <div class="brand-mark">
+            <span class="brand-name">HIGH PASS</span>
+            <span class="brand-tag">EIGHT-WHEEL EXPEDITION</span>
+          </div>
+          <div class="rig">
+            <span class="rig-name">RIDGE HAULER 8×8</span>
+            <span class="rig-sub">Diesel · 6 speed · live suspension</span>
+          </div>
+        </div>
+        <div class="top-right">
+          <div class="cam-group">
+            <button data-cam="chase" class="cam-btn active">CHASE</button>
+            <button data-cam="suspension" class="cam-btn">SUSPENSION</button>
+            <button data-cam="cinematic" class="cam-btn">CINEMA</button>
+            <button data-cam="cockpit" class="cam-btn">CAB</button>
+          </div>
+          <button id="photo-btn" title="Save a photo">◉</button>
+        </div>
+      </div>
+
+      <div class="hud-bottom">
+        <div class="readout">
+          <div class="speed">
+            <span id="speed-val">00</span>
+            <span class="unit">KM/H</span>
+          </div>
+          <div class="stats">
+            <div><span class="k">ALT</span><span id="alt-val">0</span><span class="u">M</span></div>
+            <div><span class="k">ODO</span><span id="odo-val">0.00</span><span class="u">KM</span></div>
+            <div><span class="k">GEAR</span><span id="gear-val">1</span></div>
+          </div>
+        </div>
+
+        <div class="susp">
+          <div class="susp-title">SUSPENSION TRAVEL</div>
+          <div class="susp-bars" id="susp-bars"></div>
+          <div class="susp-legend"><span>FL</span><span>FR</span></div>
+        </div>
+      </div>
+
+      <div class="hints" id="hints">
+        <span><b>W/S</b> drive</span>
+        <span><b>A/D</b> steer</span>
+        <span><b>SHIFT</b> boost</span>
+        <span><b>SPACE</b> brake</span>
+        <span><b>C</b> camera</span>
+        <span><b>R</b> recover</span>
+      </div>
+
+      <div class="cam-label" id="cam-label">CHASE VIEW</div>
+    </div>
+
+    <div id="start" class="visible">
+      <div class="start-card">
+        <div class="start-kicker">A THREE.JS DRIVE</div>
+        <h1>HIGH PASS</h1>
+        <p class="lede">
+          An eight-wheel rover on a snowy ridge. Every wheel hangs on its own long-travel
+          suspension, so the whole machine moves over the rocks.
+        </p>
+        <div class="start-controls">
+          <div><b>W / S</b><span>drive and reverse</span></div>
+          <div><b>A / D</b><span>steer</span></div>
+          <div><b>Shift</b><span>boost</span></div>
+          <div><b>Space</b><span>brake</span></div>
+          <div><b>C</b><span>camera, including the wheel close-up</span></div>
+          <div><b>R</b><span>recover</span></div>
+        </div>
+        <button id="start-btn">Start driving</button>
+        <div class="start-foot">Drag to look · scroll to zoom</div>
+      </div>
+    </div>
+
+    <div id="touch" class="hidden">
+      <div id="stick"><i></i></div>
+      <div class="touch-btns">
+        <button id="btn-boost">BOOST</button>
+        <button id="btn-brake">BRAKE</button>
+        <button id="btn-cam">CAM</button>
+      </div>
+    </div>
+
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
