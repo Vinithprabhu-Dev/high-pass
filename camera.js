@@ -63,11 +63,14 @@ export class CameraRig {
       const back = new THREE.Vector3(0, 0, -1).applyQuaternion(quat);
       desiredPos
         .copy(wheelPos)
-        .addScaledVector(right, 4.1 * this.distance)
-        .addScaledVector(back, 1.6)
-        .addScaledVector(new THREE.Vector3(0, 1, 0), 0.55 + this.pitch * 3);
-      lookAt.copy(wheelPos).addScaledVector(new THREE.Vector3(0, 1, 0), 0.15);
-      cam.fov = damp(cam.fov, 46, 3, dt);
+        .addScaledVector(right, 7.4 * this.distance)
+        .addScaledVector(back, 3.2)
+        .addScaledVector(new THREE.Vector3(0, 1, 0), 1.15 + this.pitch * 3);
+      lookAt
+        .copy(wheelPos)
+        .addScaledVector(new THREE.Vector3(0, 1, 0), 0.45)
+        .addScaledVector(new THREE.Vector3(0, 0, 1).applyQuaternion(quat), 0.6);
+      cam.fov = damp(cam.fov, 44, 3, dt);
     } else if (this.mode === 'cinematic') {
       this.cinematicAngle += dt * 0.16;
       const radius = 20 * this.distance;
